@@ -87,3 +87,5 @@ GitHub Actions workflow (`.github/workflows/ci.yml`) runs on push to main and on
 2. Pyright type checking
 3. Pytest with coverage reporting
 4. Coverage summary in GitHub step summary
+
+The steps are not in this repository: both workflow files call shared workflows in [tobydoescode/pipeline-config](https://github.com/tobydoescode/pipeline-config), pinned to a release. Change a step there, not here.
