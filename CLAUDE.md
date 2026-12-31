@@ -89,3 +89,7 @@ GitHub Actions workflow (`.github/workflows/ci.yml`) runs on push to main and on
 4. Coverage summary in GitHub step summary
 
 The steps are not in this repository: both workflow files call shared workflows in [tobydoescode/pipeline-config](https://github.com/tobydoescode/pipeline-config), pinned to a release. Change a step there, not here.
+
+## Versioning
+
+Do not edit a version by hand. On every push to `main`, once CI passes, the `release` job in the CI workflow runs the shared semantic-release workflow from [tobydoescode/pipeline-config](https://github.com/tobydoescode/pipeline-config). It reads the Conventional Commit messages since the last tag (`fix:` patch, `feat:` minor, `!` or `BREAKING CHANGE:` major, anything else no release), writes the new version into `custom_components/tesmart_kvm/manifest.json`, commits that as `chore(release): x.y.z [skip ci]`, and tags the commit `vx.y.z` with a GitHub release. So `main` gains a commit after each release: pull before working. The `version` in `pyproject.toml` is a fixed `0.0.0` placeholder, because this is not a published Python package.
